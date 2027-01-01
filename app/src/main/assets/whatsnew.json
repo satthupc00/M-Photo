@@ -1,6 +1,0 @@
-{ "version": "1.9.2", "date": "2026-11-28",
-  "new": [],
-  "improved": [
-    "Copy / Di chuyển nhớ thư mục chọn lần trước: mở hộp chọn là đứng sẵn ở đó (đóng hẳn app thì quên)"
-  ],
-  "fixed": [] }

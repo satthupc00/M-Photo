@@ -84,7 +84,6 @@ fun MPhotoRoot(vm: AppViewModel) {
 
     LaunchedEffect(Unit) {
         if (granted()) vm.onPermission(true) else launcher.launch(PERMS)
-        vm.checkUpdate(manual = false)
     }
     LifecycleResumeEffect(Unit) {
         vm.onResume()

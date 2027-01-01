@@ -173,7 +173,6 @@ fun SettingsScreen(vm: AppViewModel, bottomPad: Dp) {
                         val s = vm.upd
                         if (s is UpdState.Available) vm.updateDialog = s.release else vm.checkUpdate(manual = true)
                     }
-                    Item(Icons.Outlined.AutoAwesome, "What's new", "Có gì mới ở bản này", chevron = true) { vm.dialog = "whatsnew" }
                 }
                 Spacer(Modifier.height(8.dp))
             }

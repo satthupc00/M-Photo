@@ -318,40 +318,6 @@ fun Dialogs(vm: AppViewModel) {
             confirmButton = { TextButton(close) { Text("Xong", color = Mc.red) } },
         )
 
-        d == "whatsnew" -> {
-            val wn = remember {
-                try { JSONObject(ctx.assets.open("whatsnew.json").bufferedReader().readText()) } catch (_: Exception) { null }
-            }
-            AlertDialog(
-                onDismissRequest = close,
-                containerColor = Mc.panel,
-                title = { Text("What's new", fontWeight = FontWeight.Bold) },
-                text = {
-                    Column(Modifier.heightIn(max = 460.dp)) {
-                        if (wn != null) {
-                            val date = wn.optString("date").split("-").reversed().joinToString("/")
-                            Text("v${wn.optString("version")} · $date", color = Mc.muted, fontSize = 13.sp)
-                            for ((key, label) in listOf("new" to "Mới", "improved" to "Cải thiện", "fixed" to "Sửa lỗi")) {
-                                val arr = wn.optJSONArray(key) ?: continue
-                                if (arr.length() == 0) continue
-                                Text(label.uppercase(), color = Mc.red, fontSize = 12.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 12.dp, bottom = 4.dp))
-                                for (i in 0 until arr.length()) Text("•  " + arr.getString(i), color = Mc.text, fontSize = 14.sp, modifier = Modifier.padding(vertical = 2.dp))
-                            }
-                        }
-                        val s = vm.upd
-                        if (s is UpdState.Available) {
-                            Text("Có bản mới v${s.release.version}", color = Mc.green, fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 14.dp))
-                        }
-                    }
-                },
-                confirmButton = {
-                    val s = vm.upd
-                    if (s is UpdState.Available) TextButton({ close(); vm.downloadAndInstall(s.release) }) { Text("Cập nhật", color = Mc.green, fontWeight = FontWeight.Bold) }
-                    else TextButton(close) { Text("Đóng", color = Mc.red) }
-                },
-            )
-        }
-
         d != null && d.startsWith("gp:") -> {
             val p = d.removePrefix("gp:")
             val on = p in vm.gsync
